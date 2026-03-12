@@ -8,7 +8,8 @@ import {
   Award,
   Clock,
   Menu,
-  X
+  X,
+  ExternalLink
 } from 'lucide-react';
 
 const Logo: React.FC<{ className?: string, light?: boolean }> = ({ className = "", light = false }) => (
@@ -395,18 +396,31 @@ const App: React.FC = () => {
           <div className="relative w-full max-w-5xl h-[80vh] bg-white rounded-sm shadow-2xl overflow-hidden flex flex-col">
             <div className="flex justify-between items-center px-6 py-4 bg-navy border-b border-gold/20">
               <div className="text-gold font-black text-[10px] uppercase tracking-[0.2em]">Simulador Globall Revisional</div>
-              <button 
-                onClick={() => setIsSimulationOpen(false)}
-                className="text-white/60 hover:text-gold transition-colors"
-              >
-                <X size={24} />
-              </button>
+              <div className="flex items-center gap-4">
+                <a 
+                  href="https://sendbot.chat/globall-revisional" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-[10px] font-bold uppercase tracking-widest text-white/40 hover:text-gold transition-colors flex items-center gap-2"
+                >
+                  <ExternalLink size={14} />
+                  Abrir em nova aba
+                </a>
+                <button 
+                  onClick={() => setIsSimulationOpen(false)}
+                  className="text-white/60 hover:text-gold transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
             </div>
-            <div className="flex-grow relative">
+            <div className="flex-grow relative bg-white">
               <iframe 
                 src="https://sendbot.chat/globall-revisional" 
                 className="absolute inset-0 w-full h-full border-none"
                 title="Simulação Globall Revisional"
+                referrerPolicy="no-referrer"
+                allow="geolocation; microphone; camera; clipboard-read; clipboard-write"
               ></iframe>
             </div>
           </div>

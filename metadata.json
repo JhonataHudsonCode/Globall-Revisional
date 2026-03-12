@@ -1,5 +1,5 @@
 {
   "name": "Globall Revisional",
   "description": "Reduza o valor do seu financiamento em até 50%. Negociamos e Quitamos. Saiba Mais!",
-  "requestFramePermissions": []
+  "requestFramePermissions": ["geolocation", "microphone", "camera"]
 }
