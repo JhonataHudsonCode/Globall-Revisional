@@ -9,7 +9,14 @@ import {
   Clock,
   Menu,
   X,
-  ExternalLink
+  ExternalLink,
+  Mail,
+  MapPin,
+  Instagram,
+  Facebook,
+  MessageSquare,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 
 const Logo: React.FC<{ className?: string, light?: boolean }> = ({ className = "", light = false }) => (
@@ -84,6 +91,26 @@ const WhatsAppButton: React.FC = () => (
 const App: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [isSimulationOpen, setIsSimulationOpen] = React.useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = React.useState<number | null>(null);
+
+  const faqs = [
+    {
+      question: "O que é uma ação revisional de veículo?",
+      answer: "É um processo jurídico ou administrativo que visa analisar as cláusulas do seu contrato de financiamento para identificar e remover cobranças abusivas, como juros acima da média do mercado e taxas indevidas."
+    },
+    {
+      question: "Corro risco de perder meu veículo?",
+      answer: "Nossa metodologia foca na blindagem patrimonial. Através de estratégias específicas, trabalhamos para evitar a busca e apreensão enquanto negociamos a redução da sua dívida."
+    },
+    {
+      question: "Quanto tempo demora o processo?",
+      answer: "O tempo varia conforme cada caso e a instituição bancária, mas muitos de nossos clientes conseguem acordos significativos em poucos meses de negociação."
+    },
+    {
+      question: "Posso fazer a revisional mesmo com parcelas em atraso?",
+      answer: "Sim! Inclusive, a revisional é uma das ferramentas mais eficazes para quem está com dificuldade de manter as parcelas em dia, pois visa reduzir o valor total da dívida para algo que você possa pagar."
+    }
+  ];
 
   const testimonials = [
     {
@@ -338,6 +365,128 @@ const App: React.FC = () => {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="py-32 bg-slate-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="text-gold font-black text-[10px] uppercase tracking-[0.3em] mb-4">Dúvidas Frequentes</div>
+            <h2 className="text-4xl font-serif text-navy mb-6">Perguntas Comuns</h2>
+            <div className="w-12 h-0.5 bg-gold mx-auto"></div>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, i) => (
+              <div key={i} className="bg-white border border-slate-100 rounded-sm overflow-hidden">
+                <button 
+                  onClick={() => setOpenFaqIndex(openFaqIndex === i ? null : i)}
+                  className="w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 transition-colors"
+                >
+                  <span className="font-serif text-lg text-navy">{faq.question}</span>
+                  {openFaqIndex === i ? <ChevronUp className="text-gold" size={20} /> : <ChevronDown className="text-gold" size={20} />}
+                </button>
+                {openFaqIndex === i && (
+                  <div className="px-6 pb-6 text-navy/60 leading-relaxed font-light animate-in fade-in slide-in-from-top-2 duration-300">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact & Location Section */}
+      <section className="py-32 bg-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-20">
+            <div>
+              <div className="text-gold font-black text-[10px] uppercase tracking-[0.3em] mb-4">Contato</div>
+              <h2 className="text-4xl md:text-5xl font-serif text-navy mb-8 leading-tight">
+                Estamos prontos para <br />
+                <span className="gold-text-gradient not-italic font-display font-black">Te Ajudar</span>
+              </h2>
+              
+              <div className="space-y-8 mt-12">
+                <div className="flex items-start gap-6">
+                  <div className="w-12 h-12 bg-navy/5 rounded-full flex items-center justify-center text-gold shrink-0">
+                    <Phone size={24} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Telefone / WhatsApp</div>
+                    <div className="text-xl font-serif text-navy">(11) 99999-9999</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-6">
+                  <div className="w-12 h-12 bg-navy/5 rounded-full flex items-center justify-center text-gold shrink-0">
+                    <Mail size={24} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">E-mail</div>
+                    <div className="text-xl font-serif text-navy">contato@globallrevisional.com.br</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-6">
+                  <div className="w-12 h-12 bg-navy/5 rounded-full flex items-center justify-center text-gold shrink-0">
+                    <MapPin size={24} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Localização</div>
+                    <div className="text-xl font-serif text-navy">Atendimento Digital em Todo o Brasil</div>
+                    <div className="text-sm text-slate-500 mt-1">Sede Administrativa: São Paulo - SP</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-12 flex gap-4">
+                <a href="https://www.facebook.com/globallrevisional/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-navy text-gold rounded-full flex items-center justify-center hover:bg-gold hover:text-navy transition-all duration-300 shadow-lg">
+                  <Facebook size={20} />
+                </a>
+                <a href="https://www.instagram.com/globallrevisional/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-navy text-gold rounded-full flex items-center justify-center hover:bg-gold hover:text-navy transition-all duration-300 shadow-lg">
+                  <Instagram size={20} />
+                </a>
+                <a href="https://w.app/w4ctep" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-navy text-gold rounded-full flex items-center justify-center hover:bg-gold hover:text-navy transition-all duration-300 shadow-lg">
+                  <MessageSquare size={20} />
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-slate-50 p-8 md:p-12 rounded-sm border border-slate-100 shadow-xl">
+              <h3 className="text-2xl font-serif text-navy mb-8">Envie uma mensagem</h3>
+              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Nome Completo</label>
+                    <input type="text" className="w-full bg-white border border-slate-200 px-4 py-3 rounded-sm focus:outline-none focus:border-gold transition-colors" placeholder="Seu nome" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">WhatsApp</label>
+                    <input type="tel" className="w-full bg-white border border-slate-200 px-4 py-3 rounded-sm focus:outline-none focus:border-gold transition-colors" placeholder="(00) 00000-0000" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Assunto</label>
+                  <select className="w-full bg-white border border-slate-200 px-4 py-3 rounded-sm focus:outline-none focus:border-gold transition-colors appearance-none">
+                    <option>Revisional de Veículo</option>
+                    <option>Busca e Apreensão</option>
+                    <option>Quitação de Dívida</option>
+                    <option>Outros</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Mensagem</label>
+                  <textarea rows={4} className="w-full bg-white border border-slate-200 px-4 py-3 rounded-sm focus:outline-none focus:border-gold transition-colors" placeholder="Como podemos te ajudar?"></textarea>
+                </div>
+                <button className="w-full gold-gradient text-navy py-4 rounded-sm font-black uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-gold/20">
+                  Enviar Mensagem
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-navy-light text-white pt-32 pb-16 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -348,11 +497,11 @@ const App: React.FC = () => {
                 Líder absoluta em negociações bancárias. Nossa missão é restaurar o equilíbrio financeiro de milhares de brasileiros através da justiça e transparência.
               </p>
               <div className="flex gap-6">
-                <a href="#" className="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center hover:bg-gold hover:text-navy hover:border-gold transition-all duration-300">
-                  <Users size={20} />
+                <a href="https://www.facebook.com/globallrevisional/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center hover:bg-gold hover:text-navy hover:border-gold transition-all duration-300">
+                  <Facebook size={20} />
                 </a>
-                <a href="#" className="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center hover:bg-gold hover:text-navy hover:border-gold transition-all duration-300">
-                  <TrendingDown size={20} />
+                <a href="https://www.instagram.com/globallrevisional/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center hover:bg-gold hover:text-navy hover:border-gold transition-all duration-300">
+                  <Instagram size={20} />
                 </a>
               </div>
             </div>

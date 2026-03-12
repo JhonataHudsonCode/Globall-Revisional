@@ -10,14 +10,22 @@
       // Defensive script to handle environment-specific fetch assignment issues
       (function() {
         try {
-          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
-          if (desc && !desc.configurable && desc.get && !desc.set) {
-            console.log('Environment has read-only fetch getter. Protecting against overwrites.');
-            // We can't do much if it's not configurable, but we can try to prevent 
-            // some common polyfills from failing by defining it on a different level 
-            // if they check for existence first.
-          }
-        } catch (e) {}
+          // Some environments (like certain mobile webviews or extensions) 
+          // define fetch as a non-writable property.
+          // If a library (like a chatbot or analytics) tries to polyfill it, it crashes.
+          var originalFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function() { return originalFetch; },
+            set: function(v) { 
+              console.warn('Attempt to overwrite fetch detected and prevented.');
+              // We ignore the set to prevent the TypeError
+            }
+          });
+        } catch (e) {
+          console.error('Failed to apply fetch protection:', e);
+        }
       })();
     </script>
   </head>
